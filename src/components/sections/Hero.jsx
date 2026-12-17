@@ -64,7 +64,14 @@ export default function Hero() {
               <Mail className="h-4 w-4 text-accent" />
               Get in touch
             </Button>
-            <Button as="a" variant="soft" href={profile.resumeUrl} target="_blank" rel="noreferrer">
+            <Button
+              as="a"
+              variant="soft"
+              href={profile.resumeUrl}
+              download="Ahmed_M_Fouad - Resume.pdf"
+              target="_blank"
+              rel="noreferrer"
+            >
               <FileText className="h-4 w-4" />
               Résumé-download
             </Button>

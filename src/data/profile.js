@@ -12,7 +12,7 @@ export const profile = {
   whatsapp: "201555582452",
   github: "https://github.com/ahmad-fouad1",
   linkedin: "https://www.linkedin.com/in/ahmed-fouad-9490a6291/",
-  resumeUrl: `${import.meta.env.BASE_URL}resume.pdf`,
+  resumeUrl: `${import.meta.env.BASE_URL}${encodeURIComponent("Ahmed_M_Fouad - Resume.pdf")}`,
   photo: null,
 }
 
