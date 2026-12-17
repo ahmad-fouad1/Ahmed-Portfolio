@@ -5,7 +5,7 @@ export default function Card({ as = "div", className, children, ...props }) {
   return (
     <Tag
       className={cn(
-        "rounded-lg border border-border bg-card text-card-foreground transition-colors duration-200",
+        "rounded-xl border border-border bg-card text-card-foreground shadow-soft transition-all duration-200",
         className,
       )}
       {...props}

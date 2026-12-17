@@ -4,87 +4,100 @@
 
 @layer base {
   :root {
-    /* Elegant AI Portfolio Dark Theme */
+    color-scheme: light;
 
-    --background: oklch(13.789% 0.02759 269.131);
-    --foreground: oklch(0.96 0.01 90);
+    /* Refined Editorial Light Palette (RGB channels for full Tailwind alpha support) */
+    --background: 250 249 246;        /* #FAF9F6 — Warm alabaster paper canvas */
+    --foreground: 20 25 35;           /* #141923 — Deep charcoal-slate ink */
 
-    --card: oklch(0.15 0.025 265);
-    --card-foreground: oklch(0.96 0.01 90);
+    --card: 255 255 255;              /* #FFFFFF — Crisp elevated card surface */
+    --card-foreground: 20 25 35;      /* #141923 */
 
-    --popover: oklch(0.15 0.025 265);
-    --popover-foreground: oklch(0.96 0.01 90);
+    /* Soft stone-linen secondary surfaces & readable secondary ink */
+    --muted: 241 239 233;             /* #F1EFE9 — Warm stone pill & well surface */
+    --muted-foreground: 75 83 98;     /* #4B5362 — High-legibility slate prose */
+    --subtle-foreground: 108 116 132; /* #6C7484 — Metadata & mono indices */
 
+    /* Authoritative deep slate-navy primary */
+    --primary: 23 33 51;              /* #172133 */
+    --primary-foreground: 255 255 255;/* #FFFFFF */
 
-    /* Muted surfaces */
-    --muted: oklch(46.88% 0.09738 265.57);
-    --muted-foreground: oklch(0.68 0.02 260);
+    /* Oxford-sapphire editorial accent */
+    --accent: 29 78 137;              /* #1D4E89 */
+    --accent-foreground: 255 255 255; /* #FFFFFF */
+    --accent-soft: 238 244 251;       /* #EEF4FB */
+    --accent-border: 199 216 238;     /* #C7D8EE */
 
+    /* Hairline & interactive borders */
+    --border: 228 225 218;            /* #E4E1DA */
+    --border-strong: 201 197 188;     /* #C9C5BC */
 
-    /* Elegant violet-blue primary */
-    --primary: oklch(47.7% 0.12745 276.157);
-    --primary-foreground: oklch(0.98 0.01 90);
+    /* Semantic & focus tokens */
+    --success: 21 128 61;             /* #15803D */
+    --ring: 29 78 137;                /* #1D4E89 */
 
-
-    /* Soft purple accent */
-    --accent: oklch(44.439% 0.13803 286.102);
-    --accent-foreground: oklch(0.85 0.12 285);
-
-
-    /* Borders */
-    --border: oklch(0.30 0.025 265);
-    --input: oklch(0.25 0.02 265);
-
-    /* Focus ring */
-    --ring: oklch(0.65 0.18 275);
-
-
-    /* Optional semantic colors */
-    --success: oklch(0.72 0.15 150);
-    --warning: oklch(0.78 0.15 85);
-    --danger: oklch(0.65 0.2 25);
-
-
-    --radius: 0.625rem;
+    --radius: 0.5rem;
   }
-
 
   * {
-    border-color: var(--border);
+    border-color: rgb(var(--border));
   }
-
 
   html {
+    color-scheme: light;
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 5.25rem;
   }
 
-
   body {
-    background-color: var(--background);
-    color: var(--foreground);
+    background-color: rgb(var(--background));
+    color: rgb(var(--foreground));
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
   }
 
-
-  ::selection {
-    background-color: var(--primary);
-    color: var(--primary-foreground);
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-foreground;
   }
 
+  ::selection {
+    background-color: rgb(var(--accent-soft));
+    color: rgb(var(--accent));
+  }
 
   :focus-visible {
-    outline: 2px solid var(--ring);
+    outline: 2px solid rgb(var(--ring));
     outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
-
 @layer components {
-
   .label-mono {
-    @apply font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground;
+    @apply font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-subtle-foreground;
   }
 
+  .hero-backdrop {
+    background-image:
+      radial-gradient(ellipse 75% 55% at 50% -10%, rgb(var(--accent) / 0.06), transparent 70%),
+      radial-gradient(circle at 1px 1px, rgb(var(--foreground) / 0.045) 1px, transparent 0);
+    background-size: 100% 100%, 24px 24px;
+  }
 }

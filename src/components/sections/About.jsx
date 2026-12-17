@@ -23,15 +23,15 @@ const brings = [
 
 export default function About() {
   return (
-    <section id="about" className="mx-auto max-w-content px-5 py-16 sm:px-8 sm:py-20">
+    <section id="about" className="mx-auto max-w-content px-5 py-20 sm:px-8 sm:py-24">
       <SectionHeading
         label="01 — About"
         title="An engineer who treats AI as a production system, not a demo."
         description="I care about the whole path: data integrity, model trade-offs, inference latency, and reliable deployment."
       />
 
-      <div className="mt-12 grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
-        <div className="flex flex-col gap-5 text-pretty leading-relaxed text-muted-foreground">
+      <div className="mt-12 grid gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-14">
+        <div className="flex flex-col gap-5 text-pretty text-[15px] leading-[1.75] text-muted-foreground sm:text-[15.5px]">
           <p>
             I am a senior B.Sc. Computer Science student in the Intelligent Systems department at Alexandria University
             (2023 – 2027) and a Forward Deployed Engineer at Alosra Pharmacies, working across applied AI, machine
@@ -51,11 +51,11 @@ export default function About() {
             OpenCV media microservices, and n8n RAG/workflow automations running on Linux VPS via Docker Compose and
             GitHub Actions.
           </p>
-          <p>
-            <span className="text-foreground">What I am focused on next:</span> AI / Machine Learning Engineering and
-            Forward-Deployed AI roles where I can build, evaluate, and ship grounded LLM systems, computer vision
-            pipelines, and reliable production software.
-          </p>
+          <div className="mt-1 rounded-xl border border-accent-border/90 bg-accent-soft/55 p-5 text-[14.5px] leading-relaxed text-foreground/90">
+            <span className="font-display font-semibold text-accent">What I am focused on next:</span> AI / Machine
+            Learning Engineering and Forward-Deployed AI roles where I can build, evaluate, and ship grounded LLM
+            systems, computer vision pipelines, and reliable production software.
+          </div>
         </div>
 
         <div className="flex flex-col gap-4">
@@ -63,17 +63,19 @@ export default function About() {
             <img
               src={profile.photo || "/placeholder.svg"}
               alt={`Portrait of ${profile.name}`}
-              className="aspect-[4/5] w-full rounded-lg border border-border object-cover"
+              className="aspect-[4/5] w-full rounded-xl border border-border object-cover shadow-soft"
             />
           ) : null}
 
           {brings.map(({ Icon, title, body }) => (
-            <Card key={title} className="p-5">
-              <div className="flex items-start gap-3">
-                <Icon className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+            <Card key={title} className="p-5 hover:border-accent-border hover:shadow-card-hover sm:p-6">
+              <div className="flex items-start gap-4">
+                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-accent-border bg-accent-soft text-accent">
+                  <Icon className="h-4 w-4" />
+                </span>
                 <div className="flex flex-col gap-1.5">
-                  <h3 className="text-sm font-semibold tracking-tight">{title}</h3>
-                  <p className="text-[13px] leading-relaxed text-muted-foreground">{body}</p>
+                  <h3 className="text-[15px] font-semibold tracking-tight text-foreground">{title}</h3>
+                  <p className="text-[13.5px] leading-relaxed text-muted-foreground">{body}</p>
                 </div>
               </div>
             </Card>
