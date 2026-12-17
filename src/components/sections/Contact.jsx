@@ -36,13 +36,13 @@ const directLinks = [
   },
   {
     label: "LinkedIn",
-    value: "in/ahmed-mohammed",
+    value: "in/ahmed-fouad-9490a6291",
     href: profile.linkedin,
     Icon: LinkedinIcon,
   },
   {
     label: "GitHub",
-    value: "Code and experiments",
+    value: "github.com/ahmad-fouad1",
     href: profile.github,
     Icon: GithubIcon,
   },
@@ -104,7 +104,7 @@ export default function Contact() {
     <section id="contact" className="mx-auto max-w-content px-5 py-16 sm:px-8 sm:py-20">
       <SectionHeading
         label="05 — Contact"
-        title="Let's talk about your AI internship or project."
+        title="Let's talk about AI engineering roles or projects."
         description="Send a message below, or reach me on whichever channel you prefer. Both land with me directly."
       />
 
@@ -143,9 +143,9 @@ export default function Contact() {
               <label htmlFor="topic" className="label-mono">
                 Topic
               </label>
-              <select id="topic" name="topic" className={fieldClass} defaultValue="Internship opportunity">
-                <option>Internship opportunity</option>
-                <option>Freelance / project work</option>
+              <select id="topic" name="topic" className={fieldClass} defaultValue="AI / ML Engineering role">
+                <option>AI / ML Engineering role</option>
+                <option>Forward-Deployed / Full-Stack project</option>
                 <option>Collaboration or research</option>
                 <option>Something else</option>
               </select>
@@ -235,8 +235,8 @@ export default function Contact() {
 
           <Card className="p-5">
             <p className="text-[13px] leading-relaxed text-muted-foreground">
-              Based in {profile.location} and comfortable working remotely across time zones. Available for a Summer
-              2026 internship and open to part-time AI work before then.
+              Based in {profile.location} and comfortable working on-site or remotely across time zones. Open to AI /
+              ML Engineering and Forward Deployed Engineering roles.
             </p>
           </Card>
         </div>

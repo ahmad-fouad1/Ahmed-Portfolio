@@ -21,8 +21,8 @@ export default function Projects() {
     <section id="projects" className="mx-auto max-w-content px-5 py-16 sm:px-8 sm:py-20">
       <SectionHeading
         label="03 — Projects"
-        title="Selected work."
-        description="Internship deliverables, competition submissions and academic systems. Filter by the kind of problem they solve."
+        title="Selected work & repository evidence."
+        description="Production platforms, LLM/RAG architectures, computer vision pipelines, and applied ML research — with key technical decisions and verified outcomes."
       />
 
       <div className="mt-8 flex flex-wrap gap-2" role="tablist" aria-label="Filter projects by category">
@@ -58,7 +58,6 @@ export default function Projects() {
             key={project.id}
             className="group flex flex-col overflow-hidden hover:border-foreground/30"
           >
-            {/* Screenshots are optional: set `image` in src/data/projects.js to render one here. */}
             {project.image ? (
               <img
                 src={project.image || "/placeholder.svg"}
@@ -82,6 +81,25 @@ export default function Projects() {
               </div>
 
               <p className="text-[13px] leading-relaxed text-muted-foreground">{project.description}</p>
+
+              {project.decision ? (
+                <div className="flex flex-col gap-2 rounded border border-border/80 bg-muted/30 p-3.5 text-[12.5px] leading-relaxed">
+                  <p className="text-muted-foreground">
+                    <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-foreground">
+                      Technical decision:{" "}
+                    </span>
+                    {project.decision}
+                  </p>
+                  {project.outcome ? (
+                    <p className="text-muted-foreground">
+                      <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-accent">
+                        Outcome:{" "}
+                      </span>
+                      {project.outcome}
+                    </p>
+                  ) : null}
+                </div>
+              ) : null}
 
               <ul className="flex flex-col gap-1.5">
                 {project.highlights.map((highlight) => (

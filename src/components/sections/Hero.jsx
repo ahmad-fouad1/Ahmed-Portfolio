@@ -4,9 +4,9 @@ import { profile } from "../../data/profile.js"
 
 const stats = [
   { value: "3.18", label: "CGPA / 4.00" },
-  { value: "21st", label: "AIC SOT competition" },
-  { value: "10+", label: "FPS live tracking" },
-  { value: "8", label: "AI projects shipped" },
+  { value: "0.91", label: "Hybrid RAG Recall@5" },
+  { value: "9-Agent", label: "Agentic RAG pipeline" },
+  { value: "10+", label: "Public code repos" },
 ]
 
 export default function Hero() {
@@ -23,7 +23,7 @@ export default function Hero() {
             <span className="relative flex h-1.5 w-1.5">
               <span className="absolute inline-flex h-full w-full rounded-full bg-accent opacity-70" />
             </span>
-            Open to Summer 2026 internships
+            Open to AI / ML &amp; Forward-Deployed Engineering roles
           </span>
           <span className="inline-flex items-center gap-1.5 font-mono text-[11px] tracking-tight text-muted-foreground">
             <MapPin className="h-3 w-3" />
@@ -34,15 +34,15 @@ export default function Hero() {
         <h1 className="mt-8 max-w-3xl text-balance text-3xl font-semibold leading-[1.15] tracking-tight sm:text-[2.75rem] sm:leading-[1.1]">
           {profile.name} — {profile.role}.{" "}
           <span className="text-muted-foreground">
-            I build AI systems that see, read and decide: computer vision pipelines, deep learning models and LLM
-            applications grounded in real data.
+            I build and deploy practical AI systems: multi-agent RAG pipelines, quantized LLM services, computer vision
+            tools, and containerized production platforms.
           </span>
         </h1>
 
         <p className="mt-6 max-w-2xl text-pretty leading-relaxed text-muted-foreground">
-          Third-year Computer Science student (Intelligent Systems) at Alexandria University. Currently looking for a{" "}
-          <span className="text-foreground">Summer 2026 AI / Data Science internship</span> where I can ship
-          production-grade intelligent systems.
+          Senior B.Sc. Computer Science (Intelligent Systems) student at Alexandria University (2023 – 2027) and{" "}
+          <span className="text-foreground">Forward Deployed Engineer at Alosra Pharmacies</span>, shipping end-to-end
+          AI workflows and full-stack software on Linux VPS with Docker and GitHub Actions CI/CD.
         </p>
 
         <div className="mt-9 flex flex-wrap items-center gap-3">

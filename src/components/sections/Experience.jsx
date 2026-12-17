@@ -7,7 +7,6 @@ import { experience, education, certifications } from "../../data/experience.js"
 function TimelineItem({ item, isLast }) {
   return (
     <li className="relative pl-8 sm:pl-10">
-      {/* connector */}
       {!isLast ? <span className="absolute left-[5px] top-4 h-full w-px bg-border" aria-hidden="true" /> : null}
       <span
         className="absolute left-0 top-2 h-[11px] w-[11px] rounded-full border-2 border-background bg-accent"
@@ -16,17 +15,19 @@ function TimelineItem({ item, isLast }) {
 
       <div className="flex flex-col gap-2 pb-10">
         <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
-          {item.period} · {item.location}
+          {item.location ? `${item.period} · ${item.location}` : item.period}
         </span>
         <h4 className="text-pretty text-base font-semibold tracking-tight">{item.role || item.degree}</h4>
         <span className="text-[13px] text-accent">{item.org}</span>
-        <ul className="mt-1 flex flex-col gap-1.5">
-          {item.points.map((point) => (
-            <li key={point} className="text-[13px] leading-relaxed text-muted-foreground">
-              {point}
-            </li>
-          ))}
-        </ul>
+        {item.points?.length ? (
+          <ul className="mt-1 flex flex-col gap-1.5">
+            {item.points.map((point) => (
+              <li key={point} className="text-[13px] leading-relaxed text-muted-foreground">
+                {point}
+              </li>
+            ))}
+          </ul>
+        ) : null}
         {item.tags?.length ? (
           <ul className="mt-2 flex flex-wrap gap-1.5">
             {item.tags.map((tag) => (
@@ -59,7 +60,7 @@ export default function Experience() {
       <SectionHeading
         label="04 — Track record"
         title="Experience, education and certifications."
-        description="Internships, competitions and coursework that produced something I can point at."
+        description="Production engineering, technical training programs, and academic qualifications."
       />
 
       <div className="mt-12 grid gap-14 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
@@ -93,8 +94,8 @@ export default function Experience() {
 
           <Card className="p-5">
             <p className="text-[13px] leading-relaxed text-muted-foreground">
-              <span className="text-foreground">Currently:</span> senior undergraduate at Alexandria University,
-              Intelligent Systems department, building AI systems while preparing for a Summer 2026 internship.
+              <span className="text-foreground">Currently:</span> Forward Deployed Engineer at Alosra Pharmacies and
+              senior Computer Science (Intelligent Systems) undergraduate at Alexandria University (Class of 2027).
             </p>
           </Card>
         </div>
