@@ -2,7 +2,7 @@
 
 ## Project Name
 
-**Ahmed Mohammed — AI Engineer Portfolio**
+**Ahmed Fouad — AI & Machine Learning Engineer Portfolio**
 
 ## Description
 
@@ -305,7 +305,7 @@ VITE_API_KEY=123456789_REAL_SECRET_KEY
 
 # 👨‍💻 Author
 
-## Ahmed Mohammed
+## Ahmed Fouad
 
 AI Engineer interested in:
 
